@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff">
+<title>葫芦AI · 自由推演</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-3%20-3%2030%2030%22%20color%3D%22white%22%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2313382c%22%2F%3E%3Cpath%20d%3D%22M11.3%205.3c-3%20.4-4.7%203.6-3%206C3.2%2014.6%205.4%2022%2012%2022s8.8-7.4%203.7-10.7c1.9-2.7-.3-6.4-4.4-6Z%22%20fill%3D%22currentColor%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M12%205.8c.1-2.1-.9-3.2-2-3.6M13.6%204.5c1.5-2.4%203.3-2.7%205.4-2.4-1%202.2-2.4%203.1-5.4%202.4Z%22%20stroke%3D%22%2372e2ac%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20fill%3D%22%2372e2ac%22%2F%3E%3Cpath%20d%3D%22M12%2012.7q.4%203.1%203.5%203.5-3.1.4-3.5%203.5-.4-3.1-3.5-3.5%203.1-.4%203.5-3.5%22%20fill%3D%22%23147c55%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="/talk.css">
+<script type="module" src="/talk.js"></script>
+</head>
+<body class="loading">
+<svg class="defs" aria-hidden="true"><defs>
+  <symbol id="i-hulu" viewBox="0 0 24 24"><path d="M11.3 5.3c-3 .4-4.7 3.6-3 6C3.2 14.6 5.4 22 12 22s8.8-7.4 3.7-10.7c1.9-2.7-.3-6.4-4.4-6Z" fill="currentColor" stroke="none"/><path d="M12 5.8c.1-2.1-.9-3.2-2-3.6M13.6 4.5c1.5-2.4 3.3-2.7 5.4-2.4-1 2.2-2.4 3.1-5.4 2.4Z" stroke="#72e2ac" stroke-width="1.3" stroke-linecap="round" fill="#72e2ac"/><path d="M12 12.7q.4 3.1 3.5 3.5-3.1.4-3.5 3.5-.4-3.1-3.5-3.5 3.1-.4 3.5-3.5" fill="#147c55" stroke="none"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C10 4 6 4 2 5v14c4-1 8-1 10 1 2-2 6-2 10-1V5c-4-1-8-1-10 1Zm0 0v14"/></symbol>
+  <symbol id="i-write" viewBox="0 0 24 24"><path d="M12 5H5q-2 0-2 2v12q0 2 2 2h12q2 0 2-2v-7M10 14l-1 2 3-1L22 5l-3-3L9 12l-1 4 4-1"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18a10 10 0 1 1 3 2l-5 2 2-4ZM8 12h.1M12 12h.1M16 12h.1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2M12 20v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+  <symbol id="i-side" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM9 4v16"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM9 4v16m8-11-3 3 3 3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M13 20h8M3 21l4-1L21 6l-3-3L4 17l-1 4Zm12-15 3 3"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 12h.1M12 12h.1M20 12h.1"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6M5 2h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M12 3v15m-6-6 6 6 6-6M5 21h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 5v8q0 2-2 2H4m5-5-5 5 5 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6q0-2 2-2h5l2 3h8q1 0 1 2v9q0 2-2 2H5q-2 0-2-2Z"/></symbol>
+  <symbol id="i-opened" viewBox="0 0 24 24"><path d="M3 18V6q0-2 2-2h5l2 3h7q1 0 1 2M3 19l4-9h15l-3 9Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 4-2 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-resume" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8M8 16h8"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 8h18L12 3 3 8Zm2 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></symbol>
+  <symbol id="i-peak" viewBox="0 0 24 24"><path d="M2 21 9 3l5 9 3-6 5 15ZM5 14l4-1 4 3 4-2 3 1"/></symbol>
+  <symbol id="i-castle" viewBox="0 0 24 24"><path d="M3 21V6h3v3h3V6h2v6h2V6h2v3h3V6h3v15H3Zm6 0v-3a3 3 0 0 1 6 0v3M6 6V2h3M18 6V2h3"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM4 15Q0 4 12 3M20 9q4 11-8 12M21 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM7 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M7 21H2V10h5m0 11V3h10v18H7Zm10-14h3q2 0 2 2v12h-5M10 7h4m-4 4h4m-3 10v-5h2v5"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 3l4 1 11 12-3 3L4 7 4 3ZM14 21l7-7m-4 4 4 4M14 7l3-3 4-1-1 4-3 3M8 14l-4 3 3 3 4-4m-8-2 7 7m-4-3-4 4"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path d="M3 11h18v10H3V11Zm0 0-1-5 18-4 1 5-18 4Zm4-6 4 4m3-5 4 4"/></symbol>
+  <symbol id="i-bird" viewBox="0 0 24 24"><path d="M2 4l10 6 5-7h5l-4 5 2 12-9-1-7 2 3-6L2 4Zm5 11 13 5-8-10M7 15l5-5"/></symbol>
+</defs></svg>
+<div id="app">
+  <nav id="rail" aria-label="主导航">
+    <span class="logo" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-hulu"/></svg></span>
+    <button type="button" id="home"><span><svg class="icon" aria-hidden="true"><use href="#i-write"/></svg></span>开局</button>
+    <button type="button" id="story"><span><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>推演</button>
+    <button type="button" id="index"><span><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span>目录</button>
+    <button type="button" id="night" aria-label="切换夜墨"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  </nav>
+  <main>
+    <header>
+      <div class="left">
+        <button type="button" id="back" aria-label="返回" title="返回" class="desktop" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <button type="button" id="fold" aria-label="收起左栏" title="收起左栏" class="desktop" aria-controls="rail" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <button type="button" id="shelf" aria-label="我的世界" title="我的世界" class="mobile" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-side"/></svg></button>
+      </div>
+      <div class="title">
+        <strong class="desktop" id="brand">葫芦AI</strong>
+        <button type="button" id="rename" title="编辑世界名" hidden><span></span><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <input id="alias" aria-label="编辑世界名" autocomplete="off" hidden>
+      </div>
+      <div class="right">
+        <button type="button" id="read" aria-label="阅读设置" aria-haspopup="dialog"><span class="aa">Aa</span><span class="desktop">阅读</span></button>
+        <button type="button" id="new" aria-label="新建世界" title="新建世界" class="desktop"><svg class="icon" aria-hidden="true"><use href="#i-write"/></svg></button>
+        <button type="button" id="more" aria-label="更多" title="更多" class="desktop" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+        <button type="button" id="exit" hidden>退出专注</button>
+      </div>
+    </header>
+    <section id="log" role="log" aria-label="世界对话" tabindex="0"></section>
+    <div class="jump"><button type="button" id="latest" aria-label="滚动到底部" title="滚动到底部" hidden><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+    <footer>
+      <div class="column">
+        <div class="intro">
+          <div class="desktop"><svg class="icon" aria-hidden="true"><use href="#i-hulu"/></svg> 葫芦AI</div>
+          <h1 class="desktop">你想进入怎样的世界？</h1>
+          <div class="mobile"><span class="logo" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-hulu"/></svg></span> 葫芦AI · 自由推演</div>
+        </div>
+        <template id="modeTemplate">
+        <div id="worldModes" hidden>
+          <div role="radiogroup" aria-label="开局模式" aria-describedby="modeHelp">
+            <label><input type="radio" disabled name="worldMode" value="explore" checked><span><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg>探索世界</span></label>
+            <label><input type="radio" disabled name="worldMode" value="create"><span><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>创造世界</span></label>
+          </div>
+          <p id="modeHelp" aria-live="polite"></p>
+        </div>
+        </template>
+        <div id="review" hidden><span></span><button type="button" id="resume">回到最新</button></div>
+        <div id="status" role="status" aria-live="polite" aria-atomic="true">正在接上对话…</div>
+        <form id="compose" aria-busy="true">
+          <textarea rows="1" aria-label="消息" aria-describedby="status" autocomplete="off" disabled></textarea>
+          <div class="actions">
+            <button type="button" id="random"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>随机灵感</button>
+            <button type="button" id="clear" aria-label="清空开局草稿" title="清空开局草稿" hidden><svg class="icon" aria-hidden="true"><use href="#i-clear"/></svg></button>
+            <button type="submit" aria-label="发送" disabled><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+          </div>
+        </form>
+        <section id="ideas" class="mobile">
+          <button type="button" id="toggle" aria-expanded="true" aria-controls="topics">开局灵感<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <div id="topics">
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>历史</button>
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-peak"/></svg>修仙</button>
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-castle"/></svg>奇幻</button>
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg>星际</button>
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-city"/></svg>都市</button>
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-swords"/></svg>武侠</button>
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>影视</button>
+            <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-bird"/></svg>动漫</button>
+          </div>
+        </section>
+        <button type="button" class="mobile" id="again" hidden><svg class="icon" aria-hidden="true"><use href="#i-resume"/></svg>继续上次<span></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      </div>
+    </footer>
+  </main>
+</div>
+<dialog id="options" aria-label="更多">
+  <button type="button" id="worlds"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>我的世界</button>
+  <button type="button" id="first"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>回到开头</button>
+  <button type="button" id="end"><svg class="icon" aria-hidden="true"><use href="#i-last"/></svg>跳到最新</button>
+  <button type="button" id="focus"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>专注阅读</button>
+</dialog>
+<dialog id="directory" aria-label="目录">
+  <div class="cap">目录<button type="button" id="close-index" aria-label="关闭目录" title="关闭目录" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="chapters" class="scroll"></div>
+</dialog>
+<dialog id="drawer" aria-label="我的世界">
+  <div class="cap"><span class="logo" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-hulu"/></svg></span>葫芦AI<button type="button" id="close-drawer" aria-label="关闭侧栏" title="关闭侧栏" data-close><svg class="icon" aria-hidden="true"><use href="#i-hide"/></svg></button></div>
+  <button type="button" id="create"><svg class="icon" aria-hidden="true"><use href="#i-write"/></svg>新建世界</button>
+  <h2>我的世界</h2>
+  <div class="scroll" id="tree"></div>
+  <div class="bottom"><button type="button" id="settings"><span class="aa">Aa</span>阅读设置<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+</dialog>
+<dialog id="reader" aria-label="阅读设置">
+  <div class="cap">阅读设置<button type="button" id="close-reader" aria-label="关闭阅读设置" title="关闭阅读设置" class="desktop" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><button type="button" id="done" data-close class="mobile">完成</button></div>
+  <div class="mobile" id="preview"></div>
+  <div class="row" role="group" aria-label="字体"><span>字体</span><div class="segmented"><button type="button" data-font="hei">黑体</button><button type="button" data-font="song">宋体</button><button type="button" data-font="kai">楷体</button></div></div>
+  <div class="row"><label for="size">字号</label><div class="size">
+    <button type="button" id="smaller" aria-label="减小字号" title="减小字号"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="size" type="range" min="14" max="26" step="1">
+    <button type="button" id="larger" aria-label="增大字号" title="增大字号"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button><output for="size"></output>
+  </div></div>
+  <div class="row" role="group" aria-label="行距"><span>行距</span><div class="segmented"><button type="button" data-line="tight">紧凑</button><button type="button" data-line="normal">标准</button><button type="button" data-line="loose">宽松</button></div></div>
+  <div class="row" role="group" aria-label="底色"><span>底色</span><div class="swatches"><button type="button" data-paper="white">素白</button><button type="button" data-paper="green">浅竹</button><button type="button" data-paper="rice">米纸</button><button type="button" data-paper="dark">夜墨</button></div></div>
+</dialog>
+</body>
+</html>
