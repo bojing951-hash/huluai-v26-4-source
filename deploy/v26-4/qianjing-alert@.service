@@ -1,0 +1,15 @@
+[Unit]
+Description=Qianjing local operator alarm %i
+
+[Service]
+Type=oneshot
+User=qianjing
+Group=qianjing
+NoNewPrivileges=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+StandardOutput=journal
+SyslogIdentifier=qianjing-alarm
+SyslogLevel=crit
+ExecStart=/usr/bin/echo Qianjing %i failed. Check restricted service and recovery status.

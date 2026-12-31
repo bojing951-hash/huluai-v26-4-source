@@ -1,0 +1,42 @@
+[Unit]
+Description=Qianjing controlled beta
+After=local-fs.target time-sync.target
+RequiresMountsFor=/var/lib/qianjing-beta /var/lib/qianjing-proof /mnt/qianjing-archives
+AssertPathIsMountPoint=/var/lib/qianjing-beta
+AssertPathIsMountPoint=/var/lib/qianjing-proof
+AssertPathIsMountPoint=/mnt/qianjing-archives
+OnFailure=qianjing-alert@server.service
+StartLimitBurst=3
+StartLimitIntervalSec=300
+
+[Service]
+Type=simple
+User=qianjing
+Group=qianjing
+UMask=0077
+WorkingDirectory=/opt/qianjing/current
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateDevices=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+LimitCORE=0
+ReadWritePaths=/var/lib/qianjing-beta/active /var/lib/qianjing-proof
+InaccessiblePaths=/etc/qianjing-archive -/etc/qianjing-model
+ExecStartPre=/usr/bin/sha256sum --check --strict --status /etc/qianjing-release/current.sha256
+ExecStartPre=/usr/bin/sha256sum --check --strict --status SHA256SUMS
+ExecStartPre=/usr/bin/node tools/v26-4-pack.mjs --verify
+ExecStartPre=/usr/bin/node tools/v26-4-beta.mjs --check --config=/etc/qianjing/beta.json
+ExecStart=/usr/bin/node tools/v26-4-beta.mjs --controlled --config=/etc/qianjing/beta.json --serve
+ExecStartPost=/usr/bin/curl --disable --noproxy * --fail --silent --show-error --output /dev/null --max-time 2 --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:19164/healthz
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=1000
+
+[Install]
+WantedBy=multi-user.target

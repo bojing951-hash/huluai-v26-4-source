@@ -1,0 +1,24 @@
+{
+  "origin": "https://beta.example.test",
+  "local": false,
+  "port": 19164,
+  "dataDir": "/var/lib/qianjing-beta/active",
+  "proofDir": "/var/lib/qianjing-proof",
+  "backupDir": "/mnt/qianjing-archives",
+  "backupKeyFile": "/etc/qianjing-archive/backup.key",
+  "materialsDir": "/etc/qianjing-materials",
+  "keyFile": null,
+  "policy": {
+    "mode": "controlled",
+    "batch": "v264-test-rehearsal",
+    "start": 1893456000000,
+    "end": 1894060800000,
+    "seats": 5,
+    "personal": 50,
+    "limit": 500,
+    "concurrency": 3,
+    "rate": 10,
+    "amount": null,
+    "retentionDays": 7
+  }
+}

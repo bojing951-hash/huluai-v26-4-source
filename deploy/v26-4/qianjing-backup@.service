@@ -1,0 +1,30 @@
+[Unit]
+Description=Qianjing archive %i
+After=local-fs.target time-sync.target
+RequiresMountsFor=/var/lib/qianjing-beta /var/lib/qianjing-proof /mnt/qianjing-archives
+AssertPathIsMountPoint=/var/lib/qianjing-beta
+AssertPathIsMountPoint=/var/lib/qianjing-proof
+AssertPathIsMountPoint=/mnt/qianjing-archives
+OnFailure=qianjing-alert@archive-%i.service
+
+[Service]
+Type=oneshot
+User=qianjing
+Group=qianjing
+UMask=0077
+WorkingDirectory=/opt/qianjing/current
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateDevices=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+LimitCORE=0
+PrivateNetwork=true
+ReadWritePaths=/var/lib/qianjing-beta /var/lib/qianjing-proof /mnt/qianjing-archives
+InaccessiblePaths=-/etc/qianjing-model
+ExecStartPre=/usr/bin/sha256sum --check --strict --status /etc/qianjing-release/current.sha256
+ExecStartPre=/usr/bin/sha256sum --check --strict --status SHA256SUMS
+ExecStartPre=/usr/bin/node tools/v26-4-pack.mjs --verify
+ExecStart=/usr/bin/node tools/v26-4-backup.mjs --config=/etc/qianjing/beta.json --%i
+TimeoutStartSec=900

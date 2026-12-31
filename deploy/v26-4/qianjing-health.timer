@@ -1,0 +1,10 @@
+[Unit]
+Description=Qianjing archive health
+
+[Timer]
+Unit=qianjing-backup@health.service
+OnCalendar=*-*-* *:15,45:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
