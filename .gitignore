@@ -1,0 +1,8 @@
+.build/
+.data/
+.DS_Store
+.env*
+# Worktree-only private material for the offline compatibility suites.
+/V25_10_PLAN.md
+/test/v24-1-memory.test.mjs
+/test/v25-0-billing-reference.mjs
